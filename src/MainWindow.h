@@ -37,6 +37,7 @@ private slots:
     void onQuickConnect();
     void onListContextMenu(const QPoint& pos);
     void onToggleFullScreen();
+    void onPerformanceSelected(PerformanceMode mode);
     void onFitWindow();
     void onActualSize();
     void onZoomIn();
@@ -114,5 +115,8 @@ private:
     QAction* m_zoomOutAction = nullptr;
     QAction* m_closeTabAction = nullptr;
     QAction* m_panelAction = nullptr;
+    QAction* m_perfBalancedAction = nullptr;
+    QAction* m_perfSlowAction = nullptr;
+    QAction* m_perfFastAction = nullptr;
     QLabel* m_zoomLabel = nullptr;
 };

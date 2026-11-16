@@ -56,6 +56,10 @@ public:
     void sendKey(quint32 keysym, bool down);
     void sendClipboard(const QString& utf8Text);
 
+    // Bagli oturumda performans profilini canli degistirir (oturum kopmaz):
+    // sunucuya SetEncodings ile sahte encoding'ler gonderilir.
+    void requestPerformanceMode(PerformanceMode mode);
+
     // ---- Dosya transferi (rfbFileTransfer / tip-7) ------------------------------
     // Istekler istemci parcacigindaki kuyruga yazilir; tum yazma islemleri orada
     // yapilir. Yanitlar queued sinyallerle GUI'ye doner. Kayit kaydi Ft::Entry
@@ -100,7 +104,7 @@ signals:
     void ftFinished(bool ok, const QString& message);
 
 private:
-    enum class InputType { Pointer, Key, CutText };
+    enum class InputType { Pointer, Key, CutText, Performance };
 
     struct InputEvent {
         InputType type = InputType::Pointer;
@@ -117,6 +121,8 @@ private:
     void finishOnGuiThread();
     void drainInput(rfbClient* client);
     void queueEvent(InputEvent event);
+    // Istemci parcaciginda sunucuya sahte encoding'ler gonderir (canli gecis).
+    void applyPerformance(rfbClient* client, PerformanceMode mode);
 
     // ---- Dosya transferi (istemci parcacigi) ----------------------------------
     enum class FtState {

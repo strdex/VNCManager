@@ -49,6 +49,17 @@ ConnectionDialog::ConnectionDialog(QWidget* parent)
                                == static_cast<int>(ScalingMode::Zoom));
     });
 
+    m_performanceCombo = new QComboBox(this);
+    m_performanceCombo->addItem(tr("Dengeli (varsayılan)"),
+                                static_cast<int>(PerformanceMode::Balanced));
+    m_performanceCombo->addItem(tr("Yavaş bağlantı — daha akıcı görüntü"),
+                                static_cast<int>(PerformanceMode::LowBandwidth));
+    m_performanceCombo->addItem(tr("Hızlı ağ (LAN) — yüksek kalite"),
+                                static_cast<int>(PerformanceMode::HighQuality));
+    m_performanceCombo->setToolTip(tr(
+        "Yavaş bağlantı seçimi görüntüyü daha güçlü sıkıştırır: bant genişliği "
+        "azalır ve güncellemeler daha hızlı ulaşır. Görüntü kalitesi biraz düşer."));
+
     auto* form = new QFormLayout;
     form->addRow(tr("Ad:"), m_nameEdit);
     form->addRow(tr("Sunucu (IP veya ad):"), m_hostEdit);
@@ -56,6 +67,7 @@ ConnectionDialog::ConnectionDialog(QWidget* parent)
     form->addRow(tr("Şifre:"), m_passwordEdit);
     form->addRow(tr("Görüntüleme:"), m_scalingCombo);
     form->addRow(tr("Yakınlaştırma:"), m_zoomSpin);
+    form->addRow(tr("Performans:"), m_performanceCombo);
     form->addRow(QString(), m_savePasswordCheck);
     form->addRow(QString(), m_viewOnlyCheck);
     form->addRow(QString(), m_sharedCheck);
@@ -99,6 +111,8 @@ void ConnectionDialog::setProfile(const ConnectionProfile& profile)
     m_scalingCombo->setCurrentIndex(m_scalingCombo->findData(static_cast<int>(profile.scaling)));
     m_zoomSpin->setValue(qRound(profile.zoomFactor * 100.0));
     m_zoomSpin->setEnabled(profile.scaling == ScalingMode::Zoom);
+    m_performanceCombo->setCurrentIndex(
+        m_performanceCombo->findData(static_cast<int>(profile.performance)));
 }
 
 ConnectionProfile ConnectionDialog::profile() const
@@ -131,5 +145,6 @@ ConnectionProfile ConnectionDialog::profile() const
     p.sharedSession = m_sharedCheck->isChecked();
     p.scaling = static_cast<ScalingMode>(m_scalingCombo->currentData().toInt());
     p.zoomFactor = m_zoomSpin->value() / 100.0;
+    p.performance = static_cast<PerformanceMode>(m_performanceCombo->currentData().toInt());
     return p;
 }

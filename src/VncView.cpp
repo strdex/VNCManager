@@ -14,6 +14,7 @@
 #include <QPainter>
 #include <QPaintEvent>
 #include <QResizeEvent>
+#include <QTimer>
 #include <QWheelEvent>
 
 namespace {
@@ -31,6 +32,15 @@ VncView::VncView(const ConnectionProfile& profile, QWidget* parent)
     setFocusPolicy(Qt::StrongFocus);
     setMouseTracking(true);
     setAttribute(Qt::WA_OpaquePaintEvent);
+
+    // Kirli bolgeleri birlestiren zamanlayici. Yavas baglanti profilinde
+    // aralik uzun tutulur: boya cagrilari azalir, arayuz daha akici kalir.
+    m_frameTimer = new QTimer(this);
+    m_frameTimer->setSingleShot(true);
+    m_frameTimer->setTimerType(Qt::CoarseTimer);
+    m_frameTimer->setInterval(
+        m_profile.performance == PerformanceMode::LowBandwidth ? 40 : 16);
+    connect(m_frameTimer, &QTimer::timeout, this, &VncView::flushFrameUpdates);
 
     // Ebeveynsiz olusturulur: oturum, gorunun yok olmasindan sonra da
     // arka plan parcacigini tamamlayip kendi kendini imha edebilsin.
@@ -77,6 +87,29 @@ void VncView::setRemoteCursorVisible(bool visible)
     m_remoteCursorVisible = visible;
     // Sunucu imleci framebuffer'a cizdigi icin yerel imleci gizlemek yeterli.
     setCursor(visible ? QCursor(Qt::BlankCursor) : QCursor(Qt::ArrowCursor));
+}
+
+void VncView::setPerformanceMode(PerformanceMode mode)
+{
+    if (m_profile.performance == mode)
+        return;
+
+    m_profile.performance = mode;
+
+    // Boya birlestirme araligi profilden turetilir; aktif zamanlayiciyi
+    // yeniden baslatarak yeni araligin hemen gecerli olmasini sagla.
+    m_frameTimer->setInterval(
+        mode == PerformanceMode::LowBandwidth ? 40 : 16);
+    if (m_frameTimer->isActive())
+        m_frameTimer->start();
+
+    // Bagli oturumda sunucuya SetEncodings sahte encoding'leri gonderilir;
+    // oturum kopmaz, degisiklik aninda etkili olur.
+    if (m_session && m_connected)
+        m_session->requestPerformanceMode(mode);
+
+    emit performanceChanged(mode);
+    update();
 }
 
 void VncView::sendCtrlAltDelete()
@@ -229,6 +262,7 @@ void VncView::onConnected(const QString& desktopName, int width, int height)
     m_connected = true;
     m_image = QImage(width, height, QImage::Format_RGB32);
     m_image.fill(Qt::black);
+    m_pendingRegion = QRegion();
     updateSizeConstraints();
     updateGeometry();
     emit zoomChanged(effectiveScale());
@@ -261,13 +295,32 @@ void VncView::onRegionUpdated(const QImage& image, int x, int y)
         || y + image.height() > m_image.height())
         return;
 
+    // Tam kare görüntüye ucuz bir kopya: bellek blit'i, repaint degil.
     QPainter painter(&m_image);
     painter.drawImage(x, y, image);
     painter.end();
 
+    // Kirli bolgeyi biriktir; zamanlayici tetiklenince tek repaint yapilir.
+    // Aksi halde olcekli modlarda her kucuk rect tum widget'i yeniden
+    // cizdirir ve arayuz takilirimasi (yavas baglanti) belirginlesir.
+    m_pendingRegion += QRect(x, y, image.width(), image.height());
+    if (!m_frameTimer->isActive())
+        m_frameTimer->start();
+}
+
+void VncView::flushFrameUpdates()
+{
+    const QRegion pending = m_pendingRegion;
+    m_pendingRegion = QRegion();
+    if (pending.isEmpty())
+        return;
+
     if (m_profile.scaling == ScalingMode::ActualSize) {
-        update(QRect(x, y, image.width(), image.height()));
+        // 1:1 modda yalnizca degisen bolge yeniden cizilir.
+        update(pending.boundingRect());
     } else {
+        // Olcekli modlarda tum widget yeniden cizilir; birlestirme sayesinde
+        // saniyedeki repaint sayisi sinirli kalir.
         update();
     }
 }
@@ -277,6 +330,8 @@ void VncView::onDesktopResized(int width, int height)
     QImage fresh(width, height, QImage::Format_RGB32);
     fresh.fill(Qt::black);
     m_image = fresh;
+    // Eski kareye ait birikmis bolgeler gecersizdir.
+    m_pendingRegion = QRegion();
 
     updateSizeConstraints();
     updateGeometry();
@@ -401,8 +456,11 @@ void VncView::paintEvent(QPaintEvent* event)
         return;
     }
 
+    // Yumusak olcekleme (SmoothPixmapTransform) CPU'yu yordur; yavas baglanti
+    // profilinde kapali tutulur ki arayuz akici kalsin.
     painter.setRenderHint(QPainter::SmoothPixmapTransform,
-                          m_profile.scaling != ScalingMode::ActualSize);
+                          m_profile.scaling != ScalingMode::ActualSize
+                              && m_profile.performance != PerformanceMode::LowBandwidth);
     painter.drawImage(targetRect(), m_image);
 
     if (!m_connected && !m_statusText.isEmpty()) {

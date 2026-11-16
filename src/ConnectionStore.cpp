@@ -39,6 +39,25 @@ ScalingMode scalingFromString(const QString& text)
     return ScalingMode::FitWindow;
 }
 
+QString performanceToString(PerformanceMode mode)
+{
+    switch (mode) {
+    case PerformanceMode::LowBandwidth: return QStringLiteral("slow");
+    case PerformanceMode::HighQuality: return QStringLiteral("fast");
+    case PerformanceMode::Balanced: break;
+    }
+    return QStringLiteral("balanced");
+}
+
+PerformanceMode performanceFromString(const QString& text)
+{
+    if (text == QLatin1String("slow"))
+        return PerformanceMode::LowBandwidth;
+    if (text == QLatin1String("fast"))
+        return PerformanceMode::HighQuality;
+    return PerformanceMode::Balanced;
+}
+
 QJsonObject toJson(const ConnectionProfile& p)
 {
     QJsonObject o;
@@ -53,6 +72,8 @@ QJsonObject toJson(const ConnectionProfile& p)
     o.insert(QStringLiteral("sharedSession"), p.sharedSession);
     o.insert(QStringLiteral("scaling"), scalingToString(p.scaling));
     o.insert(QStringLiteral("zoom"), p.zoomFactor);
+    // Eski surumler bu anahtari tanimaz; okuma tarafinda varsayilana dusar.
+    o.insert(QStringLiteral("performance"), performanceToString(p.performance));
     if (p.savePassword && !p.password.isEmpty()) {
         // Sifre duz metin olarak yazilir; boylece dosya baska makinelere
         // kopyalanip ekip arasinda paylasilabilir.
@@ -76,6 +97,7 @@ ConnectionProfile fromJson(const QJsonObject& o)
     p.sharedSession = o.value(QStringLiteral("sharedSession")).toBool(true);
     p.scaling = scalingFromString(o.value(QStringLiteral("scaling")).toString());
     p.zoomFactor = o.value(QStringLiteral("zoom")).toDouble(1.0);
+    p.performance = performanceFromString(o.value(QStringLiteral("performance")).toString());
     const QString rawPassword = o.value(QStringLiteral("password")).toString();
     // Eski surumlerde sifre DPAPI ile sifrelenmis olabilir; cozulebiliyorsa onu,
     // degilse duz metni kullan.

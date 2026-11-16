@@ -284,6 +284,30 @@ void MainWindow::buildUi()
     viewMenu->addSeparator();
     viewMenu->addAction(m_cursorAction);
 
+    // Performans profili: etkin sekmeye bagli oturumda canli uygulanir ve
+    // kaydedilir. Yavas baglanti secimi bant genisligini dusurur.
+    viewMenu->addSeparator();
+    QMenu* perfMenu = viewMenu->addMenu(tr("Performans"));
+    m_perfBalancedAction = perfMenu->addAction(tr("Dengeli (varsayılan)"));
+    m_perfSlowAction = perfMenu->addAction(tr("Yavaş bağlantı — daha akıcı"));
+    m_perfFastAction = perfMenu->addAction(tr("Hızlı ağ (LAN) — yüksek kalite"));
+    for (QAction* action : { m_perfBalancedAction, m_perfSlowAction, m_perfFastAction }) {
+        action->setCheckable(true);
+        action->setToolTip(tr("Bağlantı açıkken performans profilini değiştirir; "
+                              "seçim bağlantı ayarlarına da kaydedilir."));
+    }
+    auto* perfGroup = new QActionGroup(perfMenu);
+    perfGroup->addAction(m_perfBalancedAction);
+    perfGroup->addAction(m_perfSlowAction);
+    perfGroup->addAction(m_perfFastAction);
+    perfGroup->setExclusive(true);
+    connect(m_perfBalancedAction, &QAction::triggered, this,
+            [this] { onPerformanceSelected(PerformanceMode::Balanced); });
+    connect(m_perfSlowAction, &QAction::triggered, this,
+            [this] { onPerformanceSelected(PerformanceMode::LowBandwidth); });
+    connect(m_perfFastAction, &QAction::triggered, this,
+            [this] { onPerformanceSelected(PerformanceMode::HighQuality); });
+
     // Dil: tercih QSettings("app/language") icinde saklanir ve uygulama
     // yeniden baslatildiginda gecerli olur (Cevirici main.cpp'de yuklenir).
     // Dil adlari cevrilmez: her dil kendi adinda gorunur.
@@ -791,6 +815,15 @@ void MainWindow::connectProfile(ConnectionProfile profile)
         if (area == m_tabs->currentWidget())
             updateZoomLabel();
     });
+    // Performans profili canli degistirildiginde baglanti kaydina yazilir;
+    // sonraki baglantilarda ayni profil kullanilir.
+    connect(view, &VncView::performanceChanged, this, [this, view](PerformanceMode mode) {
+        ConnectionProfile profile = profileById(view->profileId());
+        if (!profile.id.isEmpty()) {
+            profile.performance = mode;
+            updateProfileInList(profile);
+        }
+    });
 
     // Uzak imleci ve izleme/kontrol durumunu arac cubuguyla esle.
     QSettings settings;
@@ -1014,6 +1047,18 @@ void MainWindow::onToggleFullScreen()
         showFullScreen();
 }
 
+void MainWindow::onPerformanceSelected(PerformanceMode mode)
+{
+    VncView* view = activeView();
+    if (!view || !view->isConnected()) {
+        statusBar()->showMessage(tr("Performans profili yalnızca bağlı bir sekmede değiştirilir"), 4000);
+        return;
+    }
+
+    view->setPerformanceMode(mode);
+    updateScalingActions();
+}
+
 void MainWindow::onCloseActiveTab()
 {
     const int index = m_tabs->currentIndex();
@@ -1220,7 +1265,7 @@ void MainWindow::updateScalingActions()
         || !m_closeTabAction || !m_zoomInAction || !m_zoomOutAction
         || !m_viewOnlyAction || !m_cursorAction || !m_cadAction
         || !m_winAction || !m_disconnectAction || !m_infoAction
-        || !m_transferAction)
+        || !m_transferAction || !m_perfBalancedAction)
         return;
 
     VncView* view = activeView();
@@ -1254,6 +1299,16 @@ void MainWindow::updateScalingActions()
 
     m_fitAction->setChecked(connected && view->scalingMode() == ScalingMode::FitWindow);
     m_actualSizeAction->setChecked(connected && view->scalingMode() == ScalingMode::ActualSize);
+
+    // Performans profili etiketleri etkin sekmenin kaydindan okunur.
+    const PerformanceMode perfMode = view ? view->profile().performance
+                                          : PerformanceMode::Balanced;
+    m_perfBalancedAction->setEnabled(connected);
+    m_perfSlowAction->setEnabled(connected);
+    m_perfFastAction->setEnabled(connected);
+    m_perfBalancedAction->setChecked(perfMode == PerformanceMode::Balanced);
+    m_perfSlowAction->setChecked(perfMode == PerformanceMode::LowBandwidth);
+    m_perfFastAction->setChecked(perfMode == PerformanceMode::HighQuality);
 
     updateZoomLabel();
 }

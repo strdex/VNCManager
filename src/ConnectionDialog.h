@@ -30,6 +30,7 @@ private:
     QCheckBox* m_sharedCheck = nullptr;
     QComboBox* m_scalingCombo = nullptr;
     QDoubleSpinBox* m_zoomSpin = nullptr;
+    QComboBox* m_performanceCombo = nullptr;
 
     QString m_id;
 };

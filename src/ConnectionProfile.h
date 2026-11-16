@@ -10,6 +10,14 @@ enum class ScalingMode {
     Zoom        // sabit yuzde olcek (zoomFactor)
 };
 
+// Baglanti hizi profili: gecirgen sIkIstirma / JPEG kalitesi ayarlari.
+enum class PerformanceMode {
+    Balanced,       // varsayilan (dengeli)
+    LowBandwidth,   // yavas baglanti: guclu sIkIstirma, dusuk JPEG kalitesi,
+                    // birlesmis guncellemeler -> arayuz daha akici calisir
+    HighQuality,    // hizli ag (LAN): az sIkIstirma, yuksek JPEG kalitesi
+};
+
 // Bir VNC sunucusuna baglanmak icin gereken tum bilgileri tasiyan kayit.
 struct ConnectionProfile {
     QString id;                    // kimlik (QUuid), benzersiz
@@ -23,6 +31,7 @@ struct ConnectionProfile {
     bool sharedSession = true;     // oturum paylasilsin mi (diger viewer'lar gorur)
     ScalingMode scaling = ScalingMode::FitWindow;
     qreal zoomFactor = 1.0;       // ScalingMode::Zoom icin gecerli olcek (1.0 = %100)
+    PerformanceMode performance = PerformanceMode::Balanced;
 
     QString address() const
     {

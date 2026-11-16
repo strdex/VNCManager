@@ -6,6 +6,8 @@
 #include <QImage>
 #include <QWidget>
 
+class QTimer;
+
 class VncSession;
 
 // Uzak masaustunu cizen ve yerel fare/klavye olaylarini sunucuya ileten widget.
@@ -40,6 +42,9 @@ public:
     void setRemoteCursorVisible(bool visible);
     bool remoteCursorVisible() const { return m_remoteCursorVisible; }
 
+    // Performans profilini canli degistir (bagli oturumda sunucuya bildirilir).
+    void setPerformanceMode(PerformanceMode mode);
+
     const ConnectionProfile& profile() const { return m_profile; }
     VncSession* session() const { return m_session; }
     QString serverDesktopName() const { return m_serverDesktopName; }
@@ -65,6 +70,7 @@ signals:
     void scalingChanged(ScalingMode mode, qreal zoom);
     void zoomChanged(qreal scale);
     void viewOnlyChanged(bool viewOnly);
+    void performanceChanged(PerformanceMode mode);
 
 protected:
     bool event(QEvent* event) override;
@@ -88,6 +94,8 @@ private slots:
     void onClipboardChanged();
     void onBell();
     void onLogMessage(const QString& message);
+    // Biriken kirli bolgeleri tek repaint ile ekrana tasir.
+    void flushFrameUpdates();
 
 private:
     QRectF targetRect() const;
@@ -110,6 +118,13 @@ private:
     QPoint m_lastFbPos{-1, -1};   // son gonderilen imlec konumu (viewOnly gecisinde kullanilir)
     QString m_serverDesktopName;
     QDateTime m_connectedAt;
+
+    // Ekran guncellemelerini birlestirme: her gelen dikdortgen icin ayri
+    // boya cagrisi yapmak yerine kisa bir zamanlayici araliginda toplanir.
+    // Ozellikle yavas baglantida kucuk parcalar halinde gelen guncellemeler
+    // arayuzu yormasin diye kullanilir.
+    QTimer* m_frameTimer = nullptr;
+    QRegion m_pendingRegion;
 
     // Klipboard dongusunu kirpmak icin
     bool m_applyingServerText = false;

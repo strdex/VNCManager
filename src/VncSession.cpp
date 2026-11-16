@@ -62,6 +62,27 @@ qint64 ftDeadline()
     return QDateTime::currentMSecsSinceEpoch() + 30000;
 }
 
+// Performans profilinin karsiligi gelen zlib/JPEG seviyeleri.
+// Hem baglanti kurulumunda hem canli geciste ayni tablo kullanilir.
+void performanceLevels(PerformanceMode mode, int* compressLevel, int* qualityLevel)
+{
+    switch (mode) {
+    case PerformanceMode::LowBandwidth:
+        *compressLevel = 9;
+        *qualityLevel = 1;
+        break;
+    case PerformanceMode::HighQuality:
+        *compressLevel = 1;
+        *qualityLevel = 9;
+        break;
+    case PerformanceMode::Balanced:
+    default:
+        *compressLevel = 2;
+        *qualityLevel = 6;
+        break;
+    }
+}
+
 } // namespace
 // ---------------------------------------------------------------------------
 // TightVNC 2.x dosya transferi (0xFC alt protokolu) + Tight guvenlik tipi 16
@@ -306,6 +327,14 @@ void VncSession::queueEvent(InputEvent event)
     m_inputQueue.push_back(std::move(event));
 }
 
+void VncSession::requestPerformanceMode(PerformanceMode mode)
+{
+    InputEvent event;
+    event.type = InputType::Performance;
+    event.mask = static_cast<int>(mode);
+    queueEvent(std::move(event));
+}
+
 void VncSession::drainInput(rfbClient* client)
 {
     std::deque<InputEvent> pending;
@@ -327,8 +356,52 @@ void VncSession::drainInput(rfbClient* client)
             SendClientCutTextUTF8(client, utf8.data(), utf8.size());
             break;
         }
+        case InputType::Performance:
+            applyPerformance(client, static_cast<PerformanceMode>(event.mask));
+            break;
         }
     }
+}
+
+void VncSession::applyPerformance(rfbClient* client, PerformanceMode mode)
+{
+    if (!client)
+        return;
+
+    int compressLevel = 2;
+    int qualityLevel = 6;
+    performanceLevels(mode, &compressLevel, &qualityLevel);
+
+    // Sunucuya yalnizca sahte encoding'ler gonderilir:
+    //   rfbEncodingCompressLevel0 (0xFFFFFF00) + zlib seviyesi
+    //   rfbEncodingQualityLevel0  (0xFFFFFFE0) + JPEG kalitesi
+    // TightVNC bu mesajlari oturumu koparmadan isler; yeni degerler sonraki
+    // framebuffer isteklerinde kullanilir.
+    const quint32 pseudo[2] = {
+        static_cast<quint32>(rfbEncodingCompressLevel0) + static_cast<quint32>(compressLevel),
+        static_cast<quint32>(rfbEncodingQualityLevel0) + static_cast<quint32>(qualityLevel),
+    };
+
+    // rfbSetEncodingsMsg: type(1) + pad(1) + numberOfEncodings(2, big-endian).
+    const unsigned char header[4] = { rfbSetEncodings, 0, 0, 2 };
+    if (!WriteToRFBServer(client, reinterpret_cast<const char*>(header), sizeof(header)))
+        return;
+
+    // Encoding degerleri 4 bayt, buyuk-endian sirada yazilir.
+    for (const quint32 value : pseudo) {
+        const unsigned char be[4] = {
+            static_cast<unsigned char>((value >> 24) & 0xFFu),
+            static_cast<unsigned char>((value >> 16) & 0xFFu),
+            static_cast<unsigned char>((value >> 8) & 0xFFu),
+            static_cast<unsigned char>(value & 0xFFu),
+        };
+        if (!WriteToRFBServer(client, reinterpret_cast<const char*>(be), sizeof(be)))
+            return;
+    }
+
+    appendLog(QStringLiteral("Performans profili canli degistirildi: compress=%1, quality=%2")
+                  .arg(compressLevel)
+                  .arg(qualityLevel));
 }
 
 void VncSession::run()
@@ -373,8 +446,27 @@ void VncSession::runBody()
 
     // TightVNC sunucusunun destekledigi encoding'ler (tercih sirasina gore).
     client->appData.encodingsString = "copyrect tight zrle hextile corre rre raw";
-    client->appData.compressLevel = 2;
-    client->appData.qualityLevel = 6;
+
+    // Baglanti profiline gore sIkIstirma/JPEG kalitesi. Yavas baglantida
+    // bant genisligini dusurmek icin daha guclu zlib sIkIstirmasi ve daha
+    // dusuk JPEG kalitesi kullanilir; boylece ekran guncellemeleri daha
+    // hizli ulasir ve arayuz daha akici calisir.
+    int compressLevel = 2;
+    int qualityLevel = 6;
+    const char* performanceName = "dengeli";
+    switch (m_profile.performance) {
+    case PerformanceMode::LowBandwidth:
+        performanceName = "yavas baglanti";
+        break;
+    case PerformanceMode::HighQuality:
+        performanceName = "hizli ag";
+        break;
+    case PerformanceMode::Balanced:
+        break;
+    }
+    performanceLevels(m_profile.performance, &compressLevel, &qualityLevel);
+    client->appData.compressLevel = compressLevel;
+    client->appData.qualityLevel = qualityLevel;
     client->appData.shareDesktop = m_profile.sharedSession ? TRUE : FALSE;
     client->appData.useRemoteCursor = FALSE;
 
@@ -396,6 +488,10 @@ void VncSession::runBody()
 
     emit logMessage(tr("Bağlanılıyor: %1").arg(m_profile.address()));
     appendLog(QStringLiteral("Bağlanılıyor: %1:%2").arg(m_profile.host).arg(m_profile.port));
+    appendLog(QStringLiteral("Performans profili: %1 (compress=%2, quality=%3)")
+                  .arg(QLatin1String(performanceName))
+                  .arg(compressLevel)
+                  .arg(qualityLevel));
 
     if (!rfbInitClient(client, nullptr, nullptr)) {
         // rfbInitClient basarisizlikta istemciyi zaten temizliyor.
