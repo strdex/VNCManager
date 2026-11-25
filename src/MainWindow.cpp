@@ -1218,7 +1218,19 @@ QString MainWindow::aboutDialogHtml()
 
 QString MainWindow::changelogDialogHtml()
 {
-    return tr("<p><b>0.99.11 – 0.99.12</b> — <b>İngilizce çeviri</b>: arayüzün "
+    return tr("<p><b>0.99.18</b> — <b>Dosya yükleme düzeltmesi</b>: yükleme "
+           "tamamlandığında yerel kaynak dosya artık serbest bırakılır — dosya "
+           "silinmek istendiğinde “uygulama tarafından kullanılıyor” hatası "
+           "vermiyor. Başarılı bitişte açık kalan dosya tutucuları da kapatılır "
+           "(tutucu sızıntısı giderildi).</p>"
+
+           "<p><b>0.99.16 – 0.99.17</b> — <b>Performans profili</b>: yavaş "
+           "bağlantılar için sıkıştırma/JPEG kalitesi profili (bağlantı "
+           "kaydına yazılır), güncelleme birleştirme ve Görünüm → Performans "
+           "menüsünden bağlı sekmede canlı geçiş: Dengeli, Yavaş bağlantı — "
+           "daha akıcı, Hızlı ağ (LAN) — yüksek kalite.</p>"
+
+           "<p><b>0.99.11 – 0.99.12</b> — <b>İngilizce çeviri</b>: arayüzün "
            "tamamı artık İngilizce de çalışabilir; dil Görünüm menüsünden "
            "seçilir, tercih hatırlanır ve uygulama yeniden başlatıldığında "
            "geçerli olur. Değişiklikler penceresi son derlemeleri kaydeder, "

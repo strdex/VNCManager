@@ -44,6 +44,22 @@
             <translation> %</translation>
         </message>
         <message>
+            <source>Dengeli (varsayılan)</source>
+            <translation>Balanced (default)</translation>
+        </message>
+        <message>
+            <source>Yavaş bağlantı — daha akıcı görüntü</source>
+            <translation>Slow connection — smoother picture</translation>
+        </message>
+        <message>
+            <source>Hızlı ağ (LAN) — yüksek kalite</source>
+            <translation>Fast network (LAN) — high quality</translation>
+        </message>
+        <message>
+            <source>Yavaş bağlantı seçimi görüntüyü daha güçlü sıkıştırır: bant genişliği azalır ve güncellemeler daha hızlı ulaşır. Görüntü kalitesi biraz düşer.</source>
+            <translation>The slow connection option compresses the picture more strongly: bandwidth use drops and updates arrive faster. Picture quality decreases slightly.</translation>
+        </message>
+        <message>
             <source>Ad:</source>
             <translation>Name:</translation>
         </message>
@@ -66,6 +82,10 @@
         <message>
             <source>Yakınlaştırma:</source>
             <translation>Zoom:</translation>
+        </message>
+        <message>
+            <source>Performans:</source>
+            <translation>Performance:</translation>
         </message>
         <message>
             <source>Not: TightVNC sunucusunda VNC şifresi tanımlı olmalıdır.</source>
@@ -701,6 +721,26 @@ Press the button again to switch back to control mode.</translation>
             <translation>View</translation>
         </message>
         <message>
+            <source>Performans</source>
+            <translation>Performance</translation>
+        </message>
+        <message>
+            <source>Dengeli (varsayılan)</source>
+            <translation>Balanced (default)</translation>
+        </message>
+        <message>
+            <source>Yavaş bağlantı — daha akıcı</source>
+            <translation>Slow connection — smoother</translation>
+        </message>
+        <message>
+            <source>Hızlı ağ (LAN) — yüksek kalite</source>
+            <translation>Fast network (LAN) — high quality</translation>
+        </message>
+        <message>
+            <source>Bağlantı açıkken performans profilini değiştirir; seçim bağlantı ayarlarına da kaydedilir.</source>
+            <translation>Changes the performance profile while the connection is open; the selection is also saved to the connection settings.</translation>
+        </message>
+        <message>
             <source>Dil</source>
             <translation>Language</translation>
         </message>
@@ -927,6 +967,10 @@ Check that file transfer is enabled on the server and that the VNC password is t
             <translation>No clipboard text has arrived from the server yet</translation>
         </message>
         <message>
+            <source>Performans profili yalnızca bağlı bir sekmede değiştirilir</source>
+            <translation>The performance profile can only be changed on a connected tab</translation>
+        </message>
+        <message>
             <source>Sol panel gösteriliyor</source>
             <translation>Left panel shown</translation>
         </message>
@@ -983,8 +1027,8 @@ Restart the application now?</translation>
             <translation>&lt;p&gt;&lt;b&gt;What it is for:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;A connection manager and viewer to reach remote desktops (VNC servers) quickly and securely, to group saved connections, and to run several sessions at once in tabs. File download/upload is also supported in the window thanks to TightVNC 2.x file transfer support.&lt;/p&gt;&lt;p&gt;&lt;b&gt;What it is built with:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;C++17 and Qt Widgets — Qt 6.8.3 LTS, &lt;b&gt;single static exe&lt;/b&gt; build&lt;/li&gt;&lt;li&gt;RFB client: &lt;b&gt;libvncclient&lt;/b&gt; (LibVNCServer client library; vcpkg overlay port + patch)&lt;/li&gt;&lt;li&gt;Image compression: zlib and libjpeg-turbo (Tight encoding)&lt;/li&gt;&lt;li&gt;Build: CMake + Ninja + MSVC (VS2019 BuildTools) with vcpkg for dependency management&lt;/li&gt;&lt;li&gt;Version: produced from the &lt;b&gt;VERSION&lt;/b&gt; file at the repo root, incremented by 1 on every build (0.99.x)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Made by:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Developed by: &lt;b&gt;MiMo with Şahin AKIN&lt;/b&gt; · project: github.com/strdex/VNCManager&lt;/p&gt;&lt;p&gt;&lt;small&gt;Servers it works with: TightVNC 2.x (full support + file transfer), TigerVNC/TurboVNC/RealVNC (standard RFB), UltraVNC (viewing), x11vnc and LibVNCServer-based servers.&lt;/small&gt;&lt;/p&gt;</translation>
         </message>
         <message>
-            <source>&lt;p&gt;&lt;b&gt;0.99.11 – 0.99.12&lt;/b&gt; — &lt;b&gt;İngilizce çeviri&lt;/b&gt;: arayüzün tamamı artık İngilizce de çalışabilir; dil Görünüm menüsünden seçilir, tercih hatırlanır ve uygulama yeniden başlatıldığında geçerli olur. Değişiklikler penceresi son derlemeleri kaydeder, Hakkında penceresine küçük bir yazım düzeltmesi yapıldı.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.9 – 0.99.10&lt;/b&gt; — &lt;b&gt;Değişiklikler penceresi&lt;/b&gt; son derlemelerle güncellendi: dosya transferi düzeltmesi listeye işlendi.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.7 – 0.99.8&lt;/b&gt; — &lt;b&gt;Dosya transferi penceresi&lt;/b&gt;: artık her açılışta sürücü seviyesinden başlar; son açılan klasörün hatırlanması kaldırıldı. Panolar çerçeveli grup kutularına alındı, her panoya “↑” (üst klasör) ve “Sürücüler” düğümleri eklendi, aktarma düğmeleri büyütüldü, kenar boşlukları ve satır düzeni sıkılaştırıldı.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.5 – 0.99.6&lt;/b&gt; — &lt;b&gt;Yardım menüsü&lt;/b&gt; eklendi: “Hakkında” ve “Değişiklikler” pencereleri.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.3 – 0.99.4&lt;/b&gt; — &lt;b&gt;Sol panel kapatılabilir&lt;/b&gt;: bağlantı listesi Ctrl+Shift+L, araç çubuğu düğmesi veya Görünüm menüsünden gizlenip geri getirilir; durumu sonraki açılışta korunur, açılışta önceki genişliğiyle döner. Uzak ekranda kontrol modundayken de kısayol çalışır.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.1 – 0.99.2&lt;/b&gt; — &lt;b&gt;Klavye girişi uzak sisteme iletilir&lt;/b&gt;: Del, Ctrl+C/V/X, Ctrl+W, Ctrl+N, Ctrl+0/1, Ctrl+Tab, F5 artık uzak ekrana gider; pencere kısayolları kontrol modunda pasifleştirilir. Uygulamada kalanlar: F11, Ctrl+Shift+C/V/F/L, Ctrl+tekerlek. Sürüm numarası VERSION dosyasından üretilip her derlemede bir artar; derleme no exe özelliklerinde görünür.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99&lt;/b&gt; — &lt;b&gt;İlk sürüm&lt;/b&gt;: bağlantı profilleri ve gruplar, hızlı bağlan, çoklu sekme, izleme/kontrol modu, ölçeklendirme (sığdır/1:1/yakınlaştırma), tam ekran, çift yönlü pano eşitleme, Ctrl+Alt+Del ve Windows tuşu gönderimi, TightVNC 2.x dosya transferi, bağlantı listesini içe/dışa aktarma.&lt;/p&gt;</source>
-            <translation>&lt;p&gt;&lt;b&gt;0.99.11 – 0.99.12&lt;/b&gt; — &lt;b&gt;English translation&lt;/b&gt;: the entire interface can now also run in English; the language is selected from the View menu, the preference is remembered and it takes effect when the application restarts. The ChangeLog window records the latest builds, and a small spelling fix was made in the About window.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.9 – 0.99.10&lt;/b&gt; — &lt;b&gt;Changelog window&lt;/b&gt; updated with the recent builds: file transfer changes recorded.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.7 – 0.99.8&lt;/b&gt; — &lt;b&gt;File transfer window&lt;/b&gt;: now starts at the drive level on every launch; remembering the last opened folder was removed. Panes were framed in group boxes, per-pane “↑” (up) and “Drives” buttons were added, transfer buttons were enlarged, margins and row layout were tightened.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.5 – 0.99.6&lt;/b&gt; — &lt;b&gt;Help menu&lt;/b&gt; added: “About” and “Changelog” windows.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.3 – 0.99.4&lt;/b&gt; — &lt;b&gt;Collapsible left panel&lt;/b&gt;: the connection list can be hidden and brought back with Ctrl+Shift+L, a toolbar button or the View menu; its state is kept across restarts and it returns with its previous width. The shortcut also works while controlling the remote screen.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.1 – 0.99.2&lt;/b&gt; — &lt;b&gt;Keyboard input is forwarded to the remote system&lt;/b&gt;: Del, Ctrl+C/V/X, Ctrl+W, Ctrl+N, Ctrl+0/1, Ctrl+Tab, F5 now reach the remote screen; window shortcuts are disabled in control mode. What stays local: F11, Ctrl+Shift+C/V/F/L, Ctrl+wheel. The version number is produced from the VERSION file and incremented on every build; the build number is visible in the exe properties.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99&lt;/b&gt; — &lt;b&gt;First release&lt;/b&gt;: connection profiles and groups, quick connect, multiple tabs, view-only/control mode, scaling (fit/1:1/zoom), full screen, bidirectional clipboard sync, Ctrl+Alt+Del and Windows key sending, TightVNC 2.x file transfer, import/export of the connection list.&lt;/p&gt;</translation>
+            <source>&lt;p&gt;&lt;b&gt;0.99.18&lt;/b&gt; — &lt;b&gt;Dosya yükleme düzeltmesi&lt;/b&gt;: yükleme tamamlandığında yerel kaynak dosya artık serbest bırakılır — dosya silinmek istendiğinde “uygulama tarafından kullanılıyor” hatası vermiyor. Başarılı bitişte açık kalan dosya tutucuları da kapatılır (tutucu sızıntısı giderildi).&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.16 – 0.99.17&lt;/b&gt; — &lt;b&gt;Performans profili&lt;/b&gt;: yavaş bağlantılar için sıkıştırma/JPEG kalitesi profili (bağlantı kaydına yazılır), güncelleme birleştirme ve Görünüm → Performans menüsünden bağlı sekmede canlı geçiş: Dengeli, Yavaş bağlantı — daha akıcı, Hızlı ağ (LAN) — yüksek kalite.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.11 – 0.99.12&lt;/b&gt; — &lt;b&gt;İngilizce çeviri&lt;/b&gt;: arayüzün tamamı artık İngilizce de çalışabilir; dil Görünüm menüsünden seçilir, tercih hatırlanır ve uygulama yeniden başlatıldığında geçerli olur. Değişiklikler penceresi son derlemeleri kaydeder, Hakkında penceresine küçük bir yazım düzeltmesi yapıldı.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.9 – 0.99.10&lt;/b&gt; — &lt;b&gt;Değişiklikler penceresi&lt;/b&gt; son derlemelerle güncellendi: dosya transferi düzeltmesi listeye işlendi.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.7 – 0.99.8&lt;/b&gt; — &lt;b&gt;Dosya transferi penceresi&lt;/b&gt;: artık her açılışta sürücü seviyesinden başlar; son açılan klasörün hatırlanması kaldırıldı. Panolar çerçeveli grup kutularına alındı, her panoya “↑” (üst klasör) ve “Sürücüler” düğümleri eklendi, aktarma düğmeleri büyütüldü, kenar boşlukları ve satır düzeni sıkılaştırıldı.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.5 – 0.99.6&lt;/b&gt; — &lt;b&gt;Yardım menüsü&lt;/b&gt; eklendi: “Hakkında” ve “Değişiklikler” pencereleri.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.3 – 0.99.4&lt;/b&gt; — &lt;b&gt;Sol panel kapatılabilir&lt;/b&gt;: bağlantı listesi Ctrl+Shift+L, araç çubuğu düğmesi veya Görünüm menüsünden gizlenip geri getirilir; durumu sonraki açılışta korunur, açılışta önceki genişliğiyle döner. Uzak ekranda kontrol modundayken de kısayol çalışır.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.1 – 0.99.2&lt;/b&gt; — &lt;b&gt;Klavye girişi uzak sisteme iletilir&lt;/b&gt;: Del, Ctrl+C/V/X, Ctrl+W, Ctrl+N, Ctrl+0/1, Ctrl+Tab, F5 artık uzak ekrana gider; pencere kısayolları kontrol modunda pasifleştirilir. Uygulamada kalanlar: F11, Ctrl+Shift+C/V/F/L, Ctrl+tekerlek. Sürüm numarası VERSION dosyasından üretilip her derlemede bir artar; derleme no exe özelliklerinde görünür.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99&lt;/b&gt; — &lt;b&gt;İlk sürüm&lt;/b&gt;: bağlantı profilleri ve gruplar, hızlı bağlan, çoklu sekme, izleme/kontrol modu, ölçeklendirme (sığdır/1:1/yakınlaştırma), tam ekran, çift yönlü pano eşitleme, Ctrl+Alt+Del ve Windows tuşu gönderimi, TightVNC 2.x dosya transferi, bağlantı listesini içe/dışa aktarma.&lt;/p&gt;</source>
+            <translation>&lt;p&gt;&lt;b&gt;0.99.18&lt;/b&gt; — &lt;b&gt;File upload fix&lt;/b&gt;: when an upload finishes the local source file is now released — deleting it no longer reports it as being used by the application. File handles that stayed open on successful completion are also closed (handle leak fixed).&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.16 – 0.99.17&lt;/b&gt; — &lt;b&gt;Performance profile&lt;/b&gt;: compression/JPEG quality profile for slow connections (saved with the connection record), update batching and a live switch from the View → Performance menu on a connected tab: Balanced, Slow connection — smoother, Fast network (LAN) — high quality.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.11 – 0.99.12&lt;/b&gt; — &lt;b&gt;English translation&lt;/b&gt;: the entire interface can now also run in English; the language is selected from the View menu, the preference is remembered and it takes effect when the application restarts. The ChangeLog window records the latest builds, and a small spelling fix was made in the About window.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.9 – 0.99.10&lt;/b&gt; — &lt;b&gt;Changelog window&lt;/b&gt; updated with the recent builds: file transfer changes recorded.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.7 – 0.99.8&lt;/b&gt; — &lt;b&gt;File transfer window&lt;/b&gt;: now starts at the drive level on every launch; remembering the last opened folder was removed. Panes were framed in group boxes, per-pane “↑” (up) and “Drives” buttons were added, transfer buttons were enlarged, margins and row layout were tightened.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.5 – 0.99.6&lt;/b&gt; — &lt;b&gt;Help menu&lt;/b&gt; added: “About” and “Changelog” windows.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.3 – 0.99.4&lt;/b&gt; — &lt;b&gt;Collapsible left panel&lt;/b&gt;: the connection list can be hidden and brought back with Ctrl+Shift+L, a toolbar button or the View menu; its state is kept across restarts and it returns with its previous width. The shortcut also works while controlling the remote screen.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99.1 – 0.99.2&lt;/b&gt; — &lt;b&gt;Keyboard input is forwarded to the remote system&lt;/b&gt;: Del, Ctrl+C/V/X, Ctrl+W, Ctrl+N, Ctrl+0/1, Ctrl+Tab, F5 now reach the remote screen; window shortcuts are disabled in control mode. What stays local: F11, Ctrl+Shift+C/V/F/L, Ctrl+wheel. The version number is produced from the VERSION file and incremented on every build; the build number is visible in the exe properties.&lt;/p&gt;&lt;p&gt;&lt;b&gt;0.99&lt;/b&gt; — &lt;b&gt;First release&lt;/b&gt;: connection profiles and groups, quick connect, multiple tabs, view-only/control mode, scaling (fit/1:1/zoom), full screen, bidirectional clipboard sync, Ctrl+Alt+Del and Windows key sending, TightVNC 2.x file transfer, import/export of the connection list.&lt;/p&gt;</translation>
         </message>
         <message>
             <source>Kontrol</source>

@@ -985,8 +985,12 @@ void VncSession::handleTightFtMessage(rfbClient* client, quint32 messageId)
         break;
 
     case Ft::UploadEndReply:
-        if (state == FtState::UlWaitEnd)
+        if (state == FtState::UlWaitEnd) {
+            // Kaynak dosya kapatilir ama silinmez: Windows'ta acik tutucu
+            // dosyanin silinmesini engeller (Dosya Gezgini "kullanilmada").
+            closeFtFile(false);
             finishFt(true, tr("Yükleme tamamlandı: %1").arg(m_ftPath));
+        }
         break;
 
     case Ft::MkdirReply:
@@ -1156,6 +1160,9 @@ void VncSession::finishFt(bool ok, const QString& message)
     m_ftState.store(FtState::Idle);
     m_ftEntries.clear();
     m_ftDownloading = false;
+    // Guvenlik agi: herhangi bir bitis yolunda acik kalmis yerel dosya
+    // tutucusu birakilmasin (indirme yarim kaldiysa zaten once kapatilmistir).
+    closeFtFile(false);
     emit ftFinished(ok, message);
 }
 

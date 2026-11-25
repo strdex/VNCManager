@@ -9,12 +9,17 @@ E0B295AB	Fit to window
 5523F04F	Scale 100% (1:1)
 BB5B41FB	Fixed zoom
 11C0282	 %
+45355E48	Balanced (default)
+F2B99ED	Slow connection — smoother picture
+6CA0253A	Fast network (LAN) — high quality
+EC23B7DC	The slow connection option compresses the picture more strongly: bandwidth use drops and updates arrive faster. Picture quality decreases slightly.
 9D3226B6	Name:
 6880977E	Server (IP or hostname):
 72BB6C71	Group:
 AAEAD717	Password:
 FE5ACA91	Viewing:
 3D68F3D0	Zoom:
+1F83FAC	Performance:
 EEF191EC	Note: the TightVNC server must have a VNC password defined.
 6A15E9E9	Missing information
 65649675	The server address cannot be left empty.
@@ -167,6 +172,11 @@ DBA0254	Export connection list...
 229B2784	Import connection list...
 FBB3EC25	Exit
 71A54B7E	View
+9A1D748B	Performance
+90E63557	Balanced (default)
+23CD3D81	Slow connection — smoother
+4694649D	Fast network (LAN) — high quality
+7F8E665E	Changes the performance profile while the connection is open; the selection is also saved to the connection settings.
 66908457	Language
 97807AFF	Keys
 458B5D1E	Clipboard
@@ -221,6 +231,7 @@ F7921B8B	Clipboard content was sent to the server
 58BEA3D6	There is no text in the clipboard to send
 D32538B1	The server clipboard was copied to this clipboard
 131DA1C7	No clipboard text has arrived from the server yet
+7BF5DB8	The performance profile can only be changed on a connected tab
 DDF0D4F9	Left panel shown
 E60ABE6C	Left panel hidden — reopen with Ctrl+Shift+L or the toolbar button
 50BB46A1	About xVNC Manager
@@ -234,7 +245,7 @@ F4695526	The language change takes effect when the application is restarted.@N@@
 B6D58B67	Later
 90D50949	Language preference saved
 710331D8	<p><b>What it is for:</b></p><p>A connection manager and viewer to reach remote desktops (VNC servers) quickly and securely, to group saved connections, and to run several sessions at once in tabs. File download/upload is also supported in the window thanks to TightVNC 2.x file transfer support.</p><p><b>What it is built with:</b></p><ul><li>C++17 and Qt Widgets — Qt 6.8.3 LTS, <b>single static exe</b> build</li><li>RFB client: <b>libvncclient</b> (LibVNCServer client library; vcpkg overlay port + patch)</li><li>Image compression: zlib and libjpeg-turbo (Tight encoding)</li><li>Build: CMake + Ninja + MSVC (VS2019 BuildTools) with vcpkg for dependency management</li><li>Version: produced from the <b>VERSION</b> file at the repo root, incremented by 1 on every build (0.99.x)</li></ul><p><b>Made by:</b></p><p>Developed by: <b>MiMo with Şahin AKIN</b> · project: github.com/strdex/VNCManager</p><p><small>Servers it works with: TightVNC 2.x (full support + file transfer), TigerVNC/TurboVNC/RealVNC (standard RFB), UltraVNC (viewing), x11vnc and LibVNCServer-based servers.</small></p>
-BE790091	<p><b>0.99.11 – 0.99.12</b> — <b>English translation</b>: the entire interface can now also run in English; the language is selected from the View menu, the preference is remembered and it takes effect when the application restarts. The ChangeLog window records the latest builds, and a small spelling fix was made in the About window.</p><p><b>0.99.9 – 0.99.10</b> — <b>Changelog window</b> updated with the recent builds: file transfer changes recorded.</p><p><b>0.99.7 – 0.99.8</b> — <b>File transfer window</b>: now starts at the drive level on every launch; remembering the last opened folder was removed. Panes were framed in group boxes, per-pane “↑” (up) and “Drives” buttons were added, transfer buttons were enlarged, margins and row layout were tightened.</p><p><b>0.99.5 – 0.99.6</b> — <b>Help menu</b> added: “About” and “Changelog” windows.</p><p><b>0.99.3 – 0.99.4</b> — <b>Collapsible left panel</b>: the connection list can be hidden and brought back with Ctrl+Shift+L, a toolbar button or the View menu; its state is kept across restarts and it returns with its previous width. The shortcut also works while controlling the remote screen.</p><p><b>0.99.1 – 0.99.2</b> — <b>Keyboard input is forwarded to the remote system</b>: Del, Ctrl+C/V/X, Ctrl+W, Ctrl+N, Ctrl+0/1, Ctrl+Tab, F5 now reach the remote screen; window shortcuts are disabled in control mode. What stays local: F11, Ctrl+Shift+C/V/F/L, Ctrl+wheel. The version number is produced from the VERSION file and incremented on every build; the build number is visible in the exe properties.</p><p><b>0.99</b> — <b>First release</b>: connection profiles and groups, quick connect, multiple tabs, view-only/control mode, scaling (fit/1:1/zoom), full screen, bidirectional clipboard sync, Ctrl+Alt+Del and Windows key sending, TightVNC 2.x file transfer, import/export of the connection list.</p>
+285A566C	<p><b>0.99.18</b> — <b>File upload fix</b>: when an upload finishes the local source file is now released — deleting it no longer reports it as being used by the application. File handles that stayed open on successful completion are also closed (handle leak fixed).</p><p><b>0.99.16 – 0.99.17</b> — <b>Performance profile</b>: compression/JPEG quality profile for slow connections (saved with the connection record), update batching and a live switch from the View → Performance menu on a connected tab: Balanced, Slow connection — smoother, Fast network (LAN) — high quality.</p><p><b>0.99.11 – 0.99.12</b> — <b>English translation</b>: the entire interface can now also run in English; the language is selected from the View menu, the preference is remembered and it takes effect when the application restarts. The ChangeLog window records the latest builds, and a small spelling fix was made in the About window.</p><p><b>0.99.9 – 0.99.10</b> — <b>Changelog window</b> updated with the recent builds: file transfer changes recorded.</p><p><b>0.99.7 – 0.99.8</b> — <b>File transfer window</b>: now starts at the drive level on every launch; remembering the last opened folder was removed. Panes were framed in group boxes, per-pane “↑” (up) and “Drives” buttons were added, transfer buttons were enlarged, margins and row layout were tightened.</p><p><b>0.99.5 – 0.99.6</b> — <b>Help menu</b> added: “About” and “Changelog” windows.</p><p><b>0.99.3 – 0.99.4</b> — <b>Collapsible left panel</b>: the connection list can be hidden and brought back with Ctrl+Shift+L, a toolbar button or the View menu; its state is kept across restarts and it returns with its previous width. The shortcut also works while controlling the remote screen.</p><p><b>0.99.1 – 0.99.2</b> — <b>Keyboard input is forwarded to the remote system</b>: Del, Ctrl+C/V/X, Ctrl+W, Ctrl+N, Ctrl+0/1, Ctrl+Tab, F5 now reach the remote screen; window shortcuts are disabled in control mode. What stays local: F11, Ctrl+Shift+C/V/F/L, Ctrl+wheel. The version number is produced from the VERSION file and incremented on every build; the build number is visible in the exe properties.</p><p><b>0.99</b> — <b>First release</b>: connection profiles and groups, quick connect, multiple tabs, view-only/control mode, scaling (fit/1:1/zoom), full screen, bidirectional clipboard sync, Ctrl+Alt+Del and Windows key sending, TightVNC 2.x file transfer, import/export of the connection list.</p>
 4084FBF9	Control
 DDAFC0FE	Fit to window (automatic scale)
 C49AE628	Actual size, 1:1
