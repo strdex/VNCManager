@@ -39,6 +39,10 @@ panelli dosya transferi** (TightVNC 2'nin 0xFC alt protokolü). Arayüz Türkçe
 ### Dosya transferi (TightVNC 2.x)
 - Çift panel: **yerel ↔ uzak**, sürücü listesi (`C:`, `D:` …) ve klasör gezinme
 - İndirme, yükleme (64 KiB'lık parçalar, akış kontrolülü ping-pong)
+- **Yükleme bitince yerel kaynak dosya serbest bırakılır**: tutucu kapatılır,
+  kaynak asla silinmez — dosya hemen yeniden adlandırılabilir/silinebilir
+  (önce "uygulama tarafından kullanılıyor" hatası alınıyordu); hata, iptal ve
+  kopma yollarında da açık tutucu bırakılmaz
 - Klasör oluşturma, silme, yeniden adlandırma, klasör boyutu sorma
 - Silme işlemleri için onay diyalogları; dolu klasör silmede önceden uyarı
 - Sunucu hataları **Türkçeye çevrilir** (ör. *hata 145 → "Klasör boş değil;
@@ -52,7 +56,7 @@ panelli dosya transferi** (TightVNC 2'nin 0xFC alt protokolü). Arayüz Türkçe
 - Tercih `QSettings` içinde saklanır (`app/language`) ve anında uygulanmaz:
   **uygulama yeniden başlatıldığında geçerli olur** — menüden hemen
   yeniden başlatılabilir ya da ertelenebilir
-- **English** seçkinliyken tüm menüler, diyaloglar, durum iletileri ve
+- **English** seçiliyken tüm menüler, diyaloglar, durum iletileri ve
   dosya transferi iletileri İngilizce görünür (çeviri `.qm` kaynak
   dosyasına gömülüdür, ayrı dosya gerekmez)
 
