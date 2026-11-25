@@ -29,6 +29,12 @@ panelli dosya transferi** (TightVNC 2'nin 0xFC alt protokolü). Arayüz Türkçe
 - **İzleme / kontrol modu** (yalnızca görüntüleme ↔ tam kontrol)
 - Ekran kodlamaları: **Tight** (sıkıştırma + JPEG), ZRLE, Hextile, CoRRE, RRE,
   CopyRect, Raw — JPEG tarafı libjpeg-turbo ile hızlı çözülür
+- **Performans profili** (bağlantı kaydına yazılır, Bağlantı Ayarları →
+  *Performans*): **Dengeli** (varsayılan), **Yavaş bağlantı — daha akıcı**
+  (güçlü sıkıştırma + düşük JPEG kalitesi + güncelleme birleştirme: bant
+  genişliği azalır, arayüz daha akıcı olur) ve **Hızlı ağ (LAN) — yüksek
+  kalite** (az sıkıştırma, yüksek JPEG kalitesi). Bağlantı açıkken
+  **Görünüm → Performans** menüsünden **canlı değiştirilir** — oturum kopmaz
 - Ölçeklendirme: pencereye sığdır (`Ctrl+0`), 1:1 (`Ctrl+1`), yakınlaştırma
   (`Ctrl+tekerlek` ve menü) — çift tık uzak ekrana gider, zoom'u çalmaz
 - Tam ekran (`F11` ile aç/kapat)
