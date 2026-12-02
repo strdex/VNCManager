@@ -1218,7 +1218,13 @@ QString MainWindow::aboutDialogHtml()
 
 QString MainWindow::changelogDialogHtml()
 {
-    return tr("<p><b>0.99.18</b> — <b>Dosya yükleme düzeltmesi</b>: yükleme "
+    return tr("<p><b>0.99.20</b> — <b>Belgeler</b>: README güncellendi — "
+           "yükleme bitince yerel dosyanın serbest bırakılması ve performans "
+           "profili özellikleri açıklandı, “seçiliyken” yazım hatası "
+           "düzeltildi. Yükleme düzeltmesi TightVNC 2 sunucusunda test "
+           "edilerek doğrulandı.</p>"
+
+           "<p><b>0.99.18</b> — <b>Dosya yükleme düzeltmesi</b>: yükleme "
            "tamamlandığında yerel kaynak dosya artık serbest bırakılır — dosya "
            "silinmek istendiğinde “uygulama tarafından kullanılıyor” hatası "
            "vermiyor. Başarılı bitişte açık kalan dosya tutucuları da kapatılır "

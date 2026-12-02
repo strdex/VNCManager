@@ -67,8 +67,10 @@ panelli dosya transferi** (TightVNC 2'nin 0xFC alt protokolü). Arayüz Türkçe
   dosyasına gömülüdür, ayrı dosya gerekmez)
 
 ### Uygulama
-- **Tek exe statik dağıtım: 17,5 MB** (DLL gerekmez) veya DLL'li dinamik sürüm
+- **Tek exe statik dağıtım: ~17,6 MB** (DLL gerekmez) veya DLL'li dinamik sürüm
 - SVG araç çubuğu ikonları, uygulama ikonu, koyu modern görünüm
+- **Yardım → Değişiklikler**: son sürüm notları penceresi — yapılan her değişiklik
+  kayıt altına alınır (Hakkında penceresi de aynı menüdedir)
 - EXE özelliklerinde sürüm ve derleme bilgisi: *xVNC Manager · 0.99.x ·
   Geliştiren MiMo with Şahin AKIN*
 - Türkçe/İngilizce arayüz; hata ayıklama günlüğü `build\xvncmanager.log`
@@ -136,7 +138,7 @@ Ardından betikleri çalıştırın (betikler `vcvars64.bat`'ı kendisi çağır
 
 ```powershell
 .\build.cmd          # dinamik sürüm (~25 MB klasör: exe + gerekli DLL'ler)
-.\build-static.cmd   # statik sürüm (tek exe, 17,5 MB — dağıtımı bunu kullanın)
+.\build-static.cmd   # statik sürüm (tek exe, ~17,6 MB — dağıtımı bunu kullanın)
 .\build-debug.cmd    # hata ayıklama derlemesi
 ```
 
